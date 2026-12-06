@@ -1,28 +1,21 @@
 
-name: Build CrashMonitor APK
+name: Build CrashMonitor Auto OCR APK
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Download repository
         uses: actions/checkout@v4
 
-      - name: Extract new project
-        run: |
-          unzip -o CrashMonitor_Auto_OCR_Project.zip -d project
-          cp -r project/.github .
-          cp -r project/app .
-          cp project/build.gradle .
-          cp project/settings.gradle .
-          cp project/gradle.properties .
-
-      - name: Set up JDK 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,12 +23,18 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract fixed project
+        run: |
+          unzip -q CrashMonitor_Auto_OCR_Fixed.zip -d project
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p project assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CrashMonitor-Auto-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: CrashMonitor-Auto-OCR-APK
+          path: project/app/build/outputs/apk/debug/app-debug.apk
