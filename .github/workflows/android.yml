@@ -1,5 +1,5 @@
 
-name: Build CrashMonitor Auto OCR APK
+name: Build CrashMonitor Accurate OCR APK
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 17
@@ -26,9 +26,9 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Extract fixed project
+      - name: Extract updated project
         run: |
-          unzip -q CrashMonitor_Auto_OCR_Fixed.zip -d project
+          unzip -q CrashMonitor_OCR_Accurate_Update.zip -d project
 
       - name: Build APK
         run: gradle -p project assembleDebug
@@ -36,5 +36,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CrashMonitor-Auto-OCR-APK
+          name: CrashMonitor-Accurate-OCR-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
