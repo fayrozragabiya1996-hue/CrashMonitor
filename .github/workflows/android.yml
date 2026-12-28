@@ -28,7 +28,7 @@ jobs:
 
       - name: Extract updated project
         run: |
-          unzip -q CrashMonitor_OCR_Accurate_Update.zip -d project
+          unzip -q CrashMonitor_Three_Logs_Colors_Update.zip -d project
 
       - name: Build APK
         run: gradle -p project assembleDebug
