@@ -30,9 +30,10 @@ jobs:
         run: |
           unzip -q CrashMonitor_Three_Logs_Colors_Update.zip -d project
 
-      - name: Display MainActivity source
+      - name: Apply updated MainActivity
         run: |
-          find project -name "MainActivity.kt" -exec cat {} \;
+          mkdir -p project/app/src/main/java/com/elhansali/crashmonitor
+          cp app/src/main/java/com/elhansali/crashmonitor/MainActivity.kt project/app/src/main/java/com/elhansali/crashmonitor/MainActivity.kt
 
       - name: Build APK
         run: gradle -p project assembleDebug
